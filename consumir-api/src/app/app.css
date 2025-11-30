@@ -1,0 +1,111 @@
+/* CONTENEDOR PRINCIPAL CENTRADO */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* Centra horizontalmente */
+  justify-content: flex-start;
+  max-width: 900px;          /* Limita ancho máximo */
+  margin: 0 auto;            /* Centra el contenedor en la página */
+  padding: 20px;
+}
+
+/* TARJETAS */
+.card-form, .card-tabla {
+  width: 100%;               /* Ocupa todo el ancho del contenedor */
+  background: #111827;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* FORMULARIO FLEX */
+.formularios {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;   /* Centra los campos y botones */
+}
+
+.campo {
+  flex: 1;
+  min-width: 180px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background: #1f2937;
+  color: white;
+}
+
+/* TABLA CENTRADA */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 auto;
+}
+
+th {
+  background: #3b82f6;
+  color: white;
+  padding: 12px;
+  text-align: center;
+}
+
+td {
+  background: #111827;
+  color: #e5e7eb;
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #374151;
+}
+
+/* Botones de acción */
+.btn-agregar {
+  background: #10b981;
+  color: white;
+  font-weight: bold;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.btn-edit {
+  background: #3b82f6;
+  color: white;
+  border-radius: 6px;
+  padding: 6px 12px;
+  margin-right: 5px;
+}
+
+.btn-delete {
+  background: #ef4444;
+  color: white;
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+
+/* Hover de botones */
+.btn-agregar:hover { filter: brightness(1.2); }
+.btn-edit:hover { filter: brightness(1.2); }
+.btn-delete:hover { filter: brightness(1.2); }
+
+/* Zebra rows */
+tbody tr:nth-child(odd) td { background: #162032; }
+tbody tr:nth-child(even) td { background: #111827; }
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  .formularios { flex-direction: column; }
+  input { width: 100%; margin-bottom: 10px; }
+  .tabla, th, td { display: block; width: 100%; }
+  th { display: none; }
+  td { text-align: left; padding: 6px; }
+  td::before { font-weight: bold; display: block; color: #9ca3af; }
+  td:nth-of-type(1)::before { content: "ID"; }
+  td:nth-of-type(2)::before { content: "Nombre"; }
+  td:nth-of-type(3)::before { content: "Precio"; }
+  td:nth-of-type(4)::before { content: "Acciones"; }
+}

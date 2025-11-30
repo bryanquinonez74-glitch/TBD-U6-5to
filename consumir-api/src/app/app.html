@@ -1,0 +1,44 @@
+<div class="container">
+  <!-- TÍTULO -->
+  <h1 class="titulo">🕹️ Tienda Gamer – Gestión de Productos</h1>
+
+  <!-- FORMULARIO AGREGAR / EDITAR PRODUCTO -->
+  <div class="card-form">
+    <div class="formularios">
+      <div class="campo">
+        <input type="text" placeholder="Nombre del producto" [(ngModel)]="nuevoProducto.nombre">
+      </div>
+      <div class="campo">
+        <input type="number" placeholder="Precio" [(ngModel)]="nuevoProducto.precio">
+      </div>
+      <button class="btn-agregar" (click)="agregar()">
+        {{ productoEditando ? 'Guardar Cambios' : 'Agregar' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- TABLA DE PRODUCTOS -->
+  <div class="card-tabla">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Precio</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of productos" class="mat-row">
+          <td>{{p.id}}</td>
+          <td>{{p.nombre}}</td>
+          <td>${{p.precio}}</td>
+          <td>
+            <button class="btn-edit" (click)="editar(p)">Actualizar</button>
+            <button class="btn-delete" (click)="eliminar(p.id!)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
